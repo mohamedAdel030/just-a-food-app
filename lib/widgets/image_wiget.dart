@@ -1,18 +1,24 @@
+ 
+
 import 'package:flutter/material.dart';
 
-
 class ImageRound extends StatelessWidget {
-  final String imagePath ;
-  const ImageRound({super.key,required this.imagePath});
-  
+  final String imagePath;
+  final double imageHeight;
+  final double imagewidth;
+ 
+  const ImageRound({super.key, required this.imagePath, required this.imageHeight,required this.imagewidth});
+
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-        borderRadius: BorderRadius.all(Radius.circular(50)),
-        child: Center(child: Image.asset( imagePath,
-        fit:BoxFit.contain,
-       ),),);
+      borderRadius: BorderRadius.circular(16),
+      child: Image.asset(
+        imagePath,
+        height: imageHeight,
+        width: imagewidth ,
+        fit: BoxFit.fill,
+      ),
+    );
   }
-  
-  
-  }
+}
