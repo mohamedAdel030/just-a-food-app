@@ -26,12 +26,10 @@ class _NavBarState extends State<NavBar> {
   @override
   Widget build(BuildContext context) {
   
+
     return Scaffold(
       appBar: AppBar(
         title: Title(color: Colors.deepOrange, child: Text("FOODAK")),
-        backgroundColor: const Color.fromARGB(255, 235, 200, 212),
-        elevation: 10,
-        foregroundColor: const Color.fromARGB(255, 165, 17, 17),
       ),
 
       drawer: Drawer(),
@@ -42,7 +40,7 @@ class _NavBarState extends State<NavBar> {
       BottomNavigationBarItem(icon:Icon(Icons.favorite),label: "Favourite"),
       BottomNavigationBarItem(icon:Icon(Icons.account_circle),label: "Account"),], 
 
-      selectedItemColor: Colors.deepOrange,
+      selectedItemColor: Theme.of(context).primaryColor,
 
       currentIndex: _currentIndx ,
       
@@ -50,7 +48,7 @@ class _NavBarState extends State<NavBar> {
       ),
 
 
-    body: bodyOptions[_currentIndx],
+    body: SafeArea(child: bodyOptions[_currentIndx]) 
     );
   }
 }

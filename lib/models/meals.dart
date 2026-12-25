@@ -26,7 +26,7 @@ class Meal {
   }
 //-------------------------------
   String getPath() {
-    return "assets/images/meals/$_name.jpg";
+    return "assets/images/meals/$_name.jpeg";
   }
 //---------------------------------
   bool get isFavourite => _isFavourite;

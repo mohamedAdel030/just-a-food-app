@@ -3,8 +3,12 @@ import 'package:food_delivery/models/meals.dart';
 
 class FavouriteIcon extends StatefulWidget {
   final Meal meal;
+  final double iconSize;
   final VoidCallback? onFavouriteChanged;
-  const FavouriteIcon({super.key,required this.meal,this.onFavouriteChanged});
+  const FavouriteIcon(
+  {super.key,required this.meal,
+  this.onFavouriteChanged,
+  required this.iconSize});
   
   @override
   State<FavouriteIcon> createState() => _FavouriteIconState();
@@ -22,10 +26,25 @@ class _FavouriteIconState extends State<FavouriteIcon> {
 
   @override
   Widget build(BuildContext context) {
-    return  IconButton(onPressed: switchFavourite ,
-                icon: widget.meal.isFavourite
-                ?Icon(Icons.favorite_rounded,color: const Color.fromARGB(255, 255, 6, 6),size: 30,)
-                : Icon(Icons.favorite_outline ,size: 30,));
+    return SizedBox(
+  width: 30,
+  height: 30,
+  child: InkWell(
+      onTap: switchFavourite,
+      child: Center(
+        child: Icon(
+          widget.meal.isFavourite
+              ? Icons.favorite_rounded
+              : Icons.favorite_outline,
+          size: widget.iconSize ,
+          color: widget.meal.isFavourite
+              ? const Color.fromARGB(255, 226, 7, 7)
+              : Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    ),
+  
+);
                 
   }
 }
