@@ -15,6 +15,7 @@ class MealDetailsPage extends StatefulWidget {
 }
 
 class _MealDetailsPageState extends State<MealDetailsPage> {
+
   final ValueNotifier<int> _quantity = ValueNotifier<int>(1);
 
   @override
@@ -25,51 +26,85 @@ class _MealDetailsPageState extends State<MealDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+final size = MediaQuery.of(context).size;
+
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MealHeroSection(meal: widget.meal),
-                  const SizedBox(height: 16),
-                  MealHeaderRow(
-                    meal: widget.meal,
-                    quantityNotifier: _quantity,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: CustomScrollView(
+                 physics: const ClampingScrollPhysics(),
+                slivers: [
+                  // 1) SliverAppBar فاضي (هنا ممكن تبني الهيدر/الصورة القابلة للتمدد)
+                SliverAppBar(
+                expandedHeight: size.height*.42,
+                flexibleSpace: FlexibleSpaceBar(
+                background: MealHeroSection(meal:widget.meal),
+                ),
                   ),
-                  const SizedBox(height: 16),
-                  const IntrinsicHeight(
-                    child: MealPropertiesRow(),
+
+                SliverPadding(
+  padding: const EdgeInsets.symmetric(horizontal: 20),
+  sliver: SliverList(
+    delegate: SliverChildListDelegate(
+      [
+
+        const SizedBox(height: 16),
+        MealHeaderRow(
+          meal: widget.meal,
+          quantityNotifier: _quantity,
+        ),
+        const SizedBox(height: 16),
+        const IntrinsicHeight(child: MealPropertiesRow()),
+        const SizedBox(height: 500),
+      ],
+    ),
+  ),
+),
+
+                  // 3) SliverToBoxAdapter فاضي (لو عايز تحط Widget عادي واحد)
+                  const SliverToBoxAdapter(
+                    child: SizedBox.shrink(),
                   ),
-                  const SizedBox(height: 20),
-                ],
-              ),
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(15, 8, 15, 15),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: MealCheckoutBar(
-                      price: widget.meal.price, // أو 13 لو لسه ثابت
-                      quantityNotifier: _quantity,
-                      onCheckout: () {
-                        final selectedQty = _quantity.value;
-                        // استخدم selectedQty هنا
-                      },
+
+                  // 4) SliverPadding فاضي (لإضافة هوامش حول Sliver آخر)
+                  const SliverPadding(
+                    padding: EdgeInsets.all(15),
+                    sliver: SliverToBoxAdapter(
+                      child: SizedBox.shrink(),
                     ),
                   ),
+
+                  // 5) SliverGrid فاضي (لو هتضيف شبكة إضافات/مكونات لاحقاً)
+                  SliverGrid(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                    ),
+                    delegate: SliverChildListDelegate(const []),
+                  ),
                 ],
               ),
             ),
-          ),
-        ],
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(15, 8, 15, 15),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: MealCheckoutBar(
+                        price: widget.meal.price,
+                        quantityNotifier: _quantity,
+                        onCheckout: () {},
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
